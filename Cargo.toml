@@ -1,0 +1,38 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+rust-version = "1.85"
+
+[workspace.dependencies]
+elsys-model = { path = "crates/elsys-model" }
+elsys-io = { path = "crates/elsys-io" }
+elsys-loadflow = { path = "crates/elsys-loadflow" }
+faer = { version = "0.24", default-features = false, features = ["std", "sparse-linalg"] }
+
+# ---------------------------------------------------------------------------
+# Profil build untuk PC spek rendah (AMD A4 2 core, RAM 8 GB DDR3).
+# ---------------------------------------------------------------------------
+
+# Debug: info debug minimal -> link lebih cepat dan hemat RAM.
+[profile.dev]
+debug = "line-tables-only"
+incremental = true
+
+# Dependensi tetap dioptimasi ringan saat debug, supaya solver tidak terlalu lambat
+# ketika diuji, tetapi hanya dikompilasi sekali.
+[profile.dev.package."*"]
+opt-level = 2
+debug = false
+
+# Rilis: biner cepat dan kecil. Thin LTO lebih hemat RAM daripada fat LTO.
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "abort"
+strip = true

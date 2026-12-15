@@ -1,0 +1,4 @@
+# Batasi jumlah job kompilasi paralel agar RAM 8 GB tidak habis saat build.
+# Naikkan ke jumlah core jika PC lebih kuat.
+[build]
+jobs = 2

@@ -1,0 +1,16 @@
+[package]
+name = "elsys-cli"
+description = "Antarmuka baris perintah ELSYS Unite"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "elsys"
+path = "src/main.rs"
+
+[dependencies]
+elsys-model.workspace = true
+elsys-io.workspace = true
+elsys-loadflow.workspace = true

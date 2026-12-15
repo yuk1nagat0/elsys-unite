@@ -1,0 +1,10 @@
+[package]
+name = "elsys-io"
+description = "Impor/ekspor data jaringan (MATPOWER) untuk ELSYS Unite"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+elsys-model.workspace = true
